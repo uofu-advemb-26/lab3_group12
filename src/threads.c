@@ -76,7 +76,7 @@ int main(void)
 
     stdio_init_all();
     hard_assert(cyw43_arch_init() == PICO_OK);
-    hard_assert(threads_init());
+    hard_assert(init());
 
     hard_assert(xTaskCreate(main_thread,
                             "MainThread",

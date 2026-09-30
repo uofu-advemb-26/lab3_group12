@@ -1,10 +1,18 @@
-add_executable(mytest test.c unity_config.c)
+add_executable(mytest
+    test.c
+    unity_config.c
+    ../src/threads.c
+)
+
+target_compile_definitions(mytest PRIVATE
+    THREADS_TEST_BUILD
+)
 
 target_link_libraries(mytest PRIVATE
-  pico_stdlib
-  pico_async_context_freertos
-  FreeRTOS-Kernel-Heap4
-  unity
+    pico_stdlib
+    pico_async_context_freertos
+    FreeRTOS-Kernel-Heap4
+    unity
 )
 
 # The CYW43 is the Wifi/Bluetooth module. If the board is set to pico_w, this
