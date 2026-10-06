@@ -31,9 +31,7 @@ static void test_step_increments_counter_and_releases_lock(void)
 
     TEST_ASSERT_EQUAL(1, thread_step("test", 0U));
 
-    printf("counter is %d\n", counter);
     TEST_ASSERT_EQUAL_INT(1, counter);
-    printf("semaphore count is %d\n", uxSemaphoreGetCount(semaphore));
     TEST_ASSERT_EQUAL_UINT32(1U, uxSemaphoreGetCount(semaphore));
 }
 
