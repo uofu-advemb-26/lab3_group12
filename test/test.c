@@ -50,7 +50,7 @@ static void test_step_times_out_without_changing_shared_state(void)
     TEST_ASSERT_EQUAL(1, xSemaphoreTake(semaphore, 0U));
     TEST_ASSERT_EQUAL_UINT32(0U, uxSemaphoreGetCount(semaphore));
 
-    TEST_ASSERT_EQUAL(1,
+    TEST_ASSERT_EQUAL(0,
                       thread_step("main", pdMS_TO_TICKS(5U)));
 
     TEST_ASSERT_EQUAL_INT(0, counter);
