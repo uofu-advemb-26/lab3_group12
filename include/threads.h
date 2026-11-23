@@ -10,6 +10,7 @@ extern SemaphoreHandle_t semaphore;
 extern int counter;
 
 bool init(void);
+void threads_deinit(void);
 
 /*
  * Returns pdTRUE after acquiring the semaphore, incrementing/printing the

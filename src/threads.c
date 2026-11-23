@@ -21,30 +21,41 @@ int counter = 0;
 
 bool init(void)
 {
+    if (semaphore != NULL) {
+        return false;
+    }
     counter = 0;
     semaphore = xSemaphoreCreateCounting(1U, 1U);
     return semaphore != NULL;
 }
 
+void threads_deinit(void)
+{
+    if (semaphore != NULL) {
+        vSemaphoreDelete(semaphore);
+        semaphore = NULL;
+    }
+}
+
 BaseType_t thread_step(const char *thread_name, TickType_t timeout_ticks)
 {
     if ((semaphore == NULL) || (thread_name == NULL)) {
-        return 0;
+        return pdFALSE;
     }
 
     if (xSemaphoreTake(semaphore, timeout_ticks) != pdTRUE) {
-        return 0;
+        return pdFALSE;
     }
     {
         counter++;
+#ifndef THREADS_TEST_BUILD
         printf("hello world from %s! Count %d\n", thread_name, counter);
+#endif
     }
 
-    xSemaphoreGive(semaphore);
-    return 1;
+    return xSemaphoreGive(semaphore);
 }
 
-// actual test build
 #ifndef THREADS_TEST_BUILD 
 static void side_thread(void *params)
 {
