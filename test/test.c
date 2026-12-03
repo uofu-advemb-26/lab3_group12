@@ -4,6 +4,8 @@
 #include "semphr.h"
 #include "task.h"
 #include "pico/stdlib.h"
+#include "hardware/regs/timer.h"
+#include "hardware/structs/timer.h"
 #include "threads.h"
 #include "deadlocks.h"
 #include "unity.h"
@@ -268,6 +270,8 @@ static void test_runner_task(void *parameters)
 int main(void)
 {
     stdio_init_all();
+    // The debugger can hold the unused second core halted.It will then freeze the time that rtos uses
+    hw_clear_bits(&timer_hw->dbgpause, TIMER_DBGPAUSE_DBG1_BITS);
     sleep_ms(TEST_STARTUP_MS);
     hard_assert(xTaskCreate(test_runner_task, "UnityTests", TEST_STACK, NULL,
                             TEST_TASK_PRIORITY, NULL) == pdPASS);
