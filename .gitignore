@@ -1,6 +1,9 @@
 Testing
 build
 log
+/build/
+/build-debug/
+*:Zone.Identifier
 
 *.log.*
 *-asciinema

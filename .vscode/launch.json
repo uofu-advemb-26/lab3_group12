@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug Unity tests (CMSIS-DAP)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build-debug/test/mytest.elf",
+            "servertype": "openocd",
+            "gdbPath": "${userHome}/.local/share/stm32cube/bundles/gnu-gdb-for-stm32/14.3.1+st.2/bin/arm-none-eabi-gdb",
+            "device": "RP2040",
+            "configFiles": ["interface/cmsis-dap.cfg", "target/rp2040.cfg"],
+            "openOCDLaunchCommands": ["adapter speed 5000"],
+            "runToEntryPoint": "main",
+            "preLaunchTask": "Build Unity tests (Debug)"
+        }
+    ]
+}
